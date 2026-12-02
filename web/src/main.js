@@ -17,8 +17,8 @@ async function loadEngine(){
  currentStage='Loading video engine';
  setStatus('Loading the video engine… keep internet connected.',2);
  const sources=[
-  'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd',
-  'https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd'
+  'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm',
+  'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm'
  ];
  let lastError=null;
  for(const base of sources){
