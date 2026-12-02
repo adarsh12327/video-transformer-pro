@@ -223,7 +223,7 @@ async function runEdit() {
 
     const entries = await ff.listDir('/');
     const partFiles = entries
-      .filter(entry => !entry.isDir && /^part_\\d{3}\\.mp4$/.test(entry.name))
+      .filter(entry => !entry.isDir && /^part_\d{3}\.mp4$/.test(entry.name))
       .map(entry => entry.name)
       .sort();
     if (!partFiles.length) throw new Error('No output parts were created.');
