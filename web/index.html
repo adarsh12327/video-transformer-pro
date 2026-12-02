@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b12"><meta name="description" content="A privacy-first automatic video editor. Edit videos in your browser without uploading them to a server.">
+<meta name="theme-color" content="#080b12"><meta name="description" content="A privacy-first video editor. Split and edit authorized videos locally in your browser.">
 <title>Video Transformer Studio Pro</title>
 <style>
 :root{color-scheme:dark;--bg:#080b12;--panel:#111827;--panel2:#0d1420;--line:#263348;--muted:#91a0b7;--text:#f5f7fb;--accent:#8b7cff;--cyan:#50d8ce;--danger:#ff7185}
@@ -12,15 +12,15 @@ button,select,input{font:inherit}button{cursor:pointer}.shell{max-width:1120px;m
 .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px;align-items:start}.panel{background:linear-gradient(180deg,rgba(19,28,43,.97),rgba(13,20,32,.98));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 50px #0002}.panel+.panel{margin-top:14px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head h2{font-size:15px;margin:0}.step{font-size:11px;color:#a99fff;border:1px solid #50468e;padding:3px 8px;border-radius:20px}
 .drop{border:1.5px dashed #475a78;background:#0a111d;border-radius:15px;padding:25px 14px;text-align:center;transition:.2s}.drop.drag{border-color:var(--cyan);background:#102321}.upload-icon{width:48px;height:48px;margin:0 auto 10px;border-radius:15px;background:#202344;display:grid;place-items:center;font-size:23px}.drop strong{display:block}.drop p{margin:5px 0 14px;color:var(--muted);font-size:12px}.primary,.secondary,.ghost{border:0;border-radius:11px;padding:11px 15px;font-weight:750}.primary{background:linear-gradient(100deg,#8172ff,#39cfc3);color:#071018}.secondary{background:#242c42;color:#f1f3ff;border:1px solid #3c4966}.ghost{background:transparent;color:#b8c3d6;border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}.file-meta{display:none;margin-top:14px;gap:12px;align-items:center}.file-meta.show{display:flex}.thumb{width:88px;aspect-ratio:16/10;object-fit:cover;border-radius:9px;background:#05070c}.file-info{min-width:0;flex:1}.file-info strong{display:block;overflow-wrap:anywhere;font-size:12px}.file-info span{color:var(--muted);font-size:11px}
 .field{margin:14px 0}.field label{display:block;color:#bdc8da;font-size:12px;margin-bottom:7px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{position:relative}.choice input{position:absolute;opacity:0}.choice span{display:block;text-align:center;padding:11px 7px;border:1px solid var(--line);border-radius:11px;background:#0b1220;color:#b9c4d7;font-size:12px}.choice input:checked+span{border-color:#8e82ff;background:#262447;color:white;box-shadow:inset 0 0 0 1px #8e82ff}
-select{width:100%;background:#0b1220;color:white;border:1px solid var(--line);border-radius:10px;padding:11px}.hint{font-size:11px;color:var(--muted);margin:7px 0 0}.preview{width:100%;max-height:340px;display:block;background:#05070c;border-radius:12px;object-fit:contain}.preview-wrap{min-height:150px;display:grid;place-items:center;background:#080d16;border:1px solid var(--line);border-radius:13px;overflow:hidden}.preview-placeholder{padding:30px;text-align:center;color:var(--muted);font-size:12px}
-.status{padding:13px;border-radius:12px;background:#0a111d;border:1px solid var(--line);font-size:12px;color:#c3cde0}.progress{height:8px;background:#252d40;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .2s}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions>*{flex:1}.privacy{display:flex;gap:9px;align-items:flex-start;color:#9eafc4;font-size:11px;margin-top:13px}.privacy b{color:#79dfce}.warning{color:#ffcf91;background:#302416;border:1px solid #5c4528;border-radius:11px;padding:11px;font-size:11px;margin-top:12px}.result{display:none;margin-top:14px}.result.show{display:block}.result a{display:block;text-align:center;text-decoration:none;margin-top:10px}.footer{text-align:center;color:#66758d;font-size:11px;margin-top:25px}
+select,input[type=number]{width:100%;background:#0b1220;color:white;border:1px solid var(--line);border-radius:10px;padding:11px}.hint{font-size:11px;color:var(--muted);margin:7px 0 0}.preview{width:100%;max-height:340px;display:block;background:#05070c;border-radius:12px;object-fit:contain}.preview-wrap{min-height:150px;display:grid;place-items:center;background:#080d16;border:1px solid var(--line);border-radius:13px;overflow:hidden}.preview-placeholder{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+.status{padding:13px;border-radius:12px;background:#0a111d;border:1px solid var(--line);font-size:12px;color:#c3cde0}.progress{height:8px;background:#252d40;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .2s}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions>*{flex:1}.privacy{display:flex;gap:9px;align-items:flex-start;color:#9eafc4;font-size:11px;margin-top:13px}.privacy b{color:#79dfce}.warning{color:#ffcf91;background:#302416;border:1px solid #5c4528;border-radius:11px;padding:11px;font-size:11px;margin-top:12px}.result{display:none;margin-top:14px}.result.show{display:block}.output-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.output-details{display:flex;flex-direction:column;min-width:0}.output-details strong{font-size:12px;overflow-wrap:anywhere}.output-details span{font-size:11px;color:var(--muted)}.download-link{white-space:nowrap;text-decoration:none;background:#242c42;color:#fff;border:1px solid #3c4966;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:700}.footer{text-align:center;color:#66758d;font-size:11px;margin-top:25px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.hero{padding-top:20px}.shell{padding:12px 12px 45px}.top{padding-bottom:12px}.panel{padding:15px}}
 @media(max-width:380px){.choices{grid-template-columns:1fr}.actions{flex-direction:column}}
 </style>
 </head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">▶</div><div>VIDEO TRANSFORMER<small>STUDIO PRO</small></div></div><div class="pill">● PRIVATE BROWSER EDITING</div></header>
-<section class="hero"><div class="eyebrow">Automatic video studio</div><h1>Make every video look <span>ready to share.</span></h1><p>Choose a style, pick where you're posting, and let the editor prepare your video. Your original file stays on your device.</p></section>
+<section class="hero"><div class="eyebrow">Automatic video studio</div><h1>Make every video look <span>ready to share.</span></h1><p>Split and edit videos you own or are authorized to use. Your original file stays on your device.</p></section>
 <div class="layout">
 <div>
 <section class="panel"><div class="section-head"><h2>Import your video</h2><span class="step">01 / SOURCE</span></div>
@@ -35,18 +35,25 @@ select{width:100%;background:#0b1220;color:white;border:1px solid var(--line);bo
 <div class="field"><label>Where will you post?</label><div class="choices">
 <label class="choice"><input type="radio" name="format" value="portrait" checked><span>Reels / Shorts<br>9:16</span></label>
 <label class="choice"><input type="radio" name="format" value="landscape"><span>YouTube<br>16:9</span></label>
-<label class="choice"><input type="radio" name="format" value="square"><span>Square<br>1:1</span></label></div><p class="hint">Smart center crop fills the selected frame. Check the preview before export.</p></div>
+<label class="choice"><input type="radio" name="format" value="square"><span>Square<br>1:1</span></label></div><p class="hint">Smart center crop fills the selected frame. Subject-aware tracking is planned for a later phase.</p></div>
 <div class="field"><label>Export resolution</label><select id="resolution"><option value="720">720p — recommended for phones</option><option value="1080">1080p — higher detail, slower</option></select></div>
 <div class="field"><label>Sound</label><select id="sound"><option value="keep">Keep original audio</option><option value="mute">Mute original audio</option></select></div>
+</section>
+<section class="panel"><div class="section-head"><h2>Split your video into parts</h2><span class="step">03 / SPLIT</span></div>
+<div class="field"><label>Part duration</label><div class="duration-row"><input id="partDuration" type="number" min="1" max="1440" step="1" value="3" aria-label="Part duration"><select id="durationUnit" aria-label="Duration unit"><option value="minutes">Minutes</option><option value="seconds">Seconds</option></select></div></div>
+<div class="field"><label>Splitting method</label><div class="choices">
+<label class="choice"><input type="radio" name="splitMode" value="continuous" checked><span>Continuous</span></label>
+<label class="choice"><input type="radio" name="splitMode" value="smart" disabled><span>AI Smart · Later</span></label>
+</div><p class="hint">Continuous mode keeps the original order and divides the video by your chosen duration. AI smart boundaries will be added in a later phase.</p></div>
 </section>
 </div>
 <aside>
 <section class="panel"><div class="section-head"><h2>Preview</h2><span class="step">LIVE SOURCE</span></div><div class="preview-wrap" id="previewWrap"><div class="preview-placeholder">Your selected video preview will appear here.</div></div><p class="hint">Preview shows the source video. Final crop and colour style are applied during export.</p></section>
-<section class="panel"><div class="section-head"><h2>Automatic export</h2><span class="step">03 / CREATE</span></div>
-<div class="status" id="status">Ready when you are. Choose a video to begin.</div><div class="progress"><div class="bar" id="bar"></div></div><div class="actions"><button class="primary" id="start" disabled>✦ Create my video</button><button class="ghost" id="cancel" disabled>Cancel</button></div>
-<div class="result" id="result"><div class="status" id="resultInfo"></div><a class="primary" id="download" download="video-transformer-pro.mp4">Download edited video</a></div>
+<section class="panel"><div class="section-head"><h2>Automatic export</h2><span class="step">04 / CREATE</span></div>
+<div class="status" id="status">Ready when you are. Choose a video to begin.</div><div class="progress"><div class="bar" id="bar"></div></div><div class="actions"><button class="primary" id="start" disabled>✦ Create video parts</button><button class="ghost" id="cancel" disabled>Cancel</button></div>
+<div class="result" id="result"><div class="status" id="resultInfo"></div><div id="resultList"></div></div>
 <div class="privacy"><span>🔒</span><span><b>Your video is processed in this browser.</b> It is not uploaded to our server. Keep this tab open until export finishes.</span></div>
-<div class="warning">Mobile devices have limited memory. Start with a short clip and 720p. 1080p exports may be slow or fail on low-memory phones.</div>
+<div class="warning">Current browser limit: 180 MB per source file. Long videos may exceed phone memory or take a long time. Start with a short clip and 720p. Keep this tab open during export.</div>
 </section>
 </aside>
 </div><footer class="footer">Video Transformer Studio Pro · Browser-based processing · No account required</footer>
