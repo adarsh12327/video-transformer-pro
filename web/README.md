@@ -42,7 +42,7 @@ npm run preview
 
 ## Current practical limits
 
-- The UI limits source files to 180 MB to reduce mobile-browser crashes. This is a safety limit, not a guarantee that every 180 MB file will process.
+- The UI limits source files to 180 MB to reduce mobile-browser crashes. This is not suitable for every 1–2 hour source video; long-video support depends on file size, browser memory, and device capability. This is a safety limit, not a guarantee that every 180 MB file will process.
 - 720p is the recommended mobile export. 1080p may be slow or exceed available memory on lower-end phones.
 - Keep the browser tab open while rendering.
 - The existing Flask + native FFmpeg app remains in the repository for local development and is not required by this static browser editor.
