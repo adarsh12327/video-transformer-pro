@@ -84,8 +84,8 @@ async function loadEngine() {
     const ff = new FFmpeg();
     ff.on('progress', ({ progress }) => {
       if (!working) return;
-      const overall = 8 + ((currentPartIndex + Math.max(0, Math.min(1, progress))) / currentPartCount) * 88;
-      setStatus('Rendering part ' + (currentPartIndex + 1) + ' of ' + currentPartCount + '…', overall);
+      const overall = 8 + Math.max(0, Math.min(1, progress)) * 88;
+      setStatus('Rendering all parts in one pass…', overall);
     });
     ff.on('log', ({ message }) => {
       if (message && /error/i.test(message)) console.warn('[FFmpeg]', message);
@@ -201,23 +201,42 @@ async function runEdit() {
     const keepAudio = $('sound').value !== 'mute';
     const baseName = (sourceFile.name.replace(/\.[^.]+$/, '') || 'video').replace(/[^a-z0-9_-]/gi, '_');
     cleanupOutput();
-    for (let index = 0; index < currentPartCount; index++) {
+
+    // Encode once, then split the single encoded stream at forced keyframes.
+    // This avoids decoding and encoding the entire source once for every part.
+    currentStage = 'Encoding video once and creating parts';
+    setStatus('Rendering all parts in one pass…', 8);
+    const segmentPattern = 'part_%03d.mp4';
+    const args = ['-i', input, '-vf', vf, '-map', '0:v:0',
+      '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '24',
+      '-threads', '1', '-filter_threads', '1', '-pix_fmt', 'yuv420p',
+      '-force_key_frames', 'expr:gte(t,n_forced*' + partDuration.toFixed(6) + ')',
+      '-sc_threshold', '0'];
+    if (keepAudio) args.push('-map', '0:a?', '-c:a', 'aac', '-b:a', '128k');
+    else args.push('-an');
+    args.push('-f', 'segment', '-segment_time', partDuration.toFixed(6),
+      '-reset_timestamps', '1', '-segment_format', 'mp4', segmentPattern);
+
+    const code = await ff.exec(args);
+    if (cancelRequested) throw new Error('Export cancelled.');
+    if (code !== 0) throw new Error('Video encoding failed. Try 720p or a shorter clip.');
+
+    const entries = await ff.listDir('/');
+    const partFiles = entries
+      .filter(entry => !entry.isDir && /^part_\\d{3}\\.mp4$/.test(entry.name))
+      .map(entry => entry.name)
+      .sort();
+    if (!partFiles.length) throw new Error('No output parts were created.');
+    if (partFiles.length !== currentPartCount) {
+      throw new Error('Expected ' + currentPartCount + ' parts, but FFmpeg created ' + partFiles.length + '. Please retry with a different part duration.');
+    }
+
+    for (let index = 0; index < partFiles.length; index++) {
       if (cancelRequested) throw new Error('Export cancelled.');
       currentPartIndex = index;
-      const start = index * partDuration;
-      const length = Math.min(partDuration, duration - start);
-      const output = 'part_' + String(index + 1).padStart(3, '0') + '_' + Date.now() + '.mp4';
-      currentStage = 'Rendering part ' + (index + 1) + ' of ' + currentPartCount;
-      setStatus('Rendering part ' + (index + 1) + ' of ' + currentPartCount + '…', 8 + (index / currentPartCount) * 88);
-      const args = ['-i', input, '-ss', start.toFixed(6), '-t', length.toFixed(6), '-vf', vf, '-map', '0:v:0'];
-      if (keepAudio) args.push('-map', '0:a?', '-c:a', 'aac', '-b:a', '128k');
-      else args.push('-an');
-      args.push('-c:v', 'libx264', '-threads', '1', '-filter_threads', '1', '-preset', 'ultrafast', '-crf', '24', '-pix_fmt', 'yuv420p', '-avoid_negative_ts', 'make_zero', '-movflags', '+faststart', output);
-      const code = await ff.exec(args);
-      if (cancelRequested) throw new Error('Export cancelled.');
-      if (code !== 0) throw new Error('Rendering failed for part ' + (index + 1) + '. Try a shorter clip or 720p.');
-      const data = await ff.readFile(output);
-      const blob = new Blob([data.buffer], { type: 'video/mp4' });
+      currentStage = 'Preparing download ' + (index + 1) + ' of ' + partFiles.length;
+      const data = await ff.readFile(partFiles[index]);
+      const blob = new Blob([data], { type: 'video/mp4' });
       const item = {
         name: baseName + '_Part_' + String(index + 1).padStart(2, '0') + '.mp4',
         size: blob.size,
@@ -225,8 +244,8 @@ async function runEdit() {
       };
       outputUrls.push(item);
       addOutputCard(item);
-      await ff.deleteFile(output);
-      setStatus('Part ' + (index + 1) + ' of ' + currentPartCount + ' complete.', 8 + ((index + 1) / currentPartCount) * 88);
+      await ff.deleteFile(partFiles[index]);
+      setStatus('Preparing part ' + (index + 1) + ' of ' + partFiles.length + '…', 8 + ((index + 1) / partFiles.length) * 88);
     }
     currentStage = 'Finalizing downloads';
     $('resultInfo').textContent = outputUrls.length + ' part(s) exported · ' + $('resolution').value + 'p · ' + duration.toFixed(1) + ' seconds total';
